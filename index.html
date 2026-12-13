@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="工心小屋：W1-W10工程心理学课程学习与问答空间">
+  <title>工心小屋｜和小工一起学工程心理学</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="knowledge.js"></script>
+  <script defer src="agent.js"></script>
+  <script defer src="chat.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <button class="brand" type="button" data-view="home" aria-label="返回首页">
+      <span class="brand-mark">工</span>
+      <span><b>工心小屋</b><small>和小工一起，从认知走向设计</small></span>
+    </button>
+    <nav class="main-nav" aria-label="主导航">
+      <button type="button" data-view="home" class="active">学习首页</button>
+      <button type="button" data-view="courses">课程知识卡</button>
+      <button type="button" data-view="chat">问小工</button>
+      <button type="button" data-view="quiz">本周小测</button>
+    </nav>
+    <button class="privacy-btn" id="privacyBtn" type="button" aria-label="查看隐私与AI说明">隐私与AI说明</button>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active" aria-label="学习首页">
+      <div class="home-wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">W1-W10 · 工程心理学课程空间</span>
+          <h1>工程心理学，<br>从<em>理解</em>走向应用</h1>
+          <p>浏览课程知识、辨析易混概念，也可以把真实界面和问题交给小工一起分析。</p>
+          <div class="hero-actions">
+            <button class="primary" type="button" data-view="courses">浏览课程</button>
+            <button class="secondary" type="button" data-view="chat">问问小工</button>
+          </div>
+          <div class="hero-stats">
+            <span><b>10</b>周课程</span><span><b>30</b>个核心概念</span><span><b>10</b>道随堂小测</span>
+          </div>
+        </div>
+
+        <div class="mascot-stage">
+          <div class="speech">有什么没弄懂的，<br>我们一起看看。</div>
+          <div class="mascot mascot-large" aria-label="抱着书的小工玩偶" role="img">
+            <span class="antenna"><i></i></span>
+            <span class="ear left"></span><span class="ear right"></span>
+            <span class="face"><i class="eye left"></i><i class="eye right"></i><i class="blush left"></i><i class="blush right"></i><i class="mouth"></i></span>
+            <span class="body"><i class="arm left"></i><i class="arm right"></i><i class="book">ENG<br>PSY</i></span>
+            <span class="foot left"></span><span class="foot right"></span>
+          </div>
+          <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">·</span>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="section-head"><div><span>课程地图</span><h2>十周内容，一条学习路径</h2></div><p>选择任意一周，查看知识卡或直接开始提问。</p></div>
+        <div class="week-ribbon" id="homeWeeks"></div>
+      </div>
+
+      <div class="home-section methods">
+        <article><span>01</span><b>先看知识卡</b><p>用少量核心概念建立本周框架。</p></article>
+        <article><span>02</span><b>再问小工</b><p>用例子、对比和反例解决真正的困惑。</p></article>
+        <article><span>03</span><b>最后做小测</b><p>不看提示作答，检查能否迁移到新情境。</p></article>
+      </div>
+    </section>
+
+    <section id="view-courses" class="view" aria-label="课程知识卡">
+      <div class="page-shell course-shell">
+        <aside class="course-sidebar">
+          <div class="aside-title"><span>课程章节</span><small>点击周次切换内容</small></div>
+          <div id="courseNav" class="course-nav"></div>
+        </aside>
+        <div class="course-main">
+          <div class="course-heading">
+            <div><span id="courseId">W01</span><h1 id="courseTitle"></h1><p id="courseSummary"></p></div>
+            <div class="mini-mascot-wrap"><div class="mascot-mini" aria-hidden="true"><i></i><b>小工</b></div><span>这一周哪里不懂，都可以问我。</span></div>
+          </div>
+          <div class="learning-goals" id="courseGoals"></div>
+          <div class="concept-head"><div><span>核心知识卡</span><h2>本周先抓住这三个概念</h2></div><button type="button" id="askWeek">向小工提问</button></div>
+          <div class="concept-grid" id="conceptGrid"></div>
+          <div class="prompt-panel"><b>可以这样问</b><div id="coursePrompts"></div></div>
+          <div class="course-actions"><button type="button" id="prevWeek">上一周</button><button type="button" id="quizWeek">做本周小测</button><button type="button" id="nextWeek">下一周</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-chat" class="view" aria-label="向小工提问">
+      <div class="chat-shell">
+        <aside class="history-panel" id="historyPanel">
+          <div class="history-top"><div><span>历史对话</span><small>只保存在当前浏览器</small></div><button type="button" id="newChat">＋ 新对话</button></div>
+          <div class="history-list" id="historyList"></div>
+          <div class="history-empty" id="historyEmpty">还没有聊过的内容。<br>问小工一个问题试试吧。</div>
+        </aside>
+        <div class="chat-main">
+          <div class="chat-heading">
+            <div class="mascot-chat" aria-hidden="true"><span></span><i></i><i></i></div>
+            <div><h1>问小工</h1><p>我会先讲结论，再用例子和课程出处解释。</p></div>
+            <button class="history-toggle" id="historyToggle" type="button" aria-expanded="false">历史对话</button>
+            <label>当前浏览
+              <select id="chatCourse"><option value="ALL">全部课程</option></select>
+            </label>
+          </div>
+          <div class="quick-wrap"><span>猜你想问</span><div id="quickPrompts"></div></div>
+          <div id="log" class="chat-log" role="log" aria-live="polite"></div>
+          <form id="chatForm" class="composer">
+            <textarea id="chatInput" rows="2" placeholder="问一个工程心理学问题……（Enter发送，Shift+Enter换行）" aria-label="输入问题"></textarea>
+            <button id="sendBtn" type="submit">发送</button>
+            <p>对话用于课程评估，请勿填写姓名、学号等个人信息；AI回答请结合课件核对。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="view" aria-label="本周小测">
+      <div class="page-shell quiz-shell">
+        <div class="quiz-intro">
+          <span>轻量自测</span><h1>看看自己是不是真的懂了</h1>
+          <p>每周一道关键辨析题。结果只保存在当前浏览器，不计入课程成绩。</p>
+          <label>选择周次<select id="quizCourse"></select></label>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-progress"><span id="quizWeekLabel"></span><i id="quizDone"></i></div>
+          <h2 id="quizQuestion"></h2>
+          <div id="quizOptions" class="quiz-options"></div>
+          <div id="quizFeedback" class="quiz-feedback" hidden></div>
+          <div class="quiz-bottom"><div class="mascot-note"><span>小工提醒</span>先自己判断，再看解释。</div><button type="button" id="quizAsk">这题我还没懂</button></div>
+        </div>
+        <div class="progress-board"><div><span>你的学习记录</span><h2>已完成的小测</h2></div><div id="progressDots"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>工心小屋 · 工程心理学课程学习空间</span><span>项目版本 <b id="versionText">dev</b></span></footer>
+
+  <div class="modal" id="privacyModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+      <button type="button" id="privacyClose" aria-label="关闭">×</button>
+      <span class="shield">◇</span><h2 id="privacyTitle">隐私与AI说明</h2>
+      <p>向小工发送的问题与回答会记录在课程服务器中，用于本次作业的评估与迭代。</p>
+      <ul><li>请勿输入姓名、学号、联系方式等个人信息。</li><li>浏览器中的历史对话只保存在当前设备。</li><li>AI可能出错，请结合课程课件核实重要结论。</li></ul>
+      <button type="button" id="privacyOk">我知道了</button>
+    </div>
+  </div>
+</body>
+</html>
